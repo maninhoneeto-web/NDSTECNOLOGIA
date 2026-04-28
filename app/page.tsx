@@ -58,20 +58,31 @@ export default function HomePage() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             whileHover={{ scale: 1.05 }}
-            className="flex items-center gap-2"
+            className="flex items-center gap-3"
           >
-            <div className="relative group overflow-hidden flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-brand-primary to-brand-secondary p-2">
-              <motion.div 
-                animate={{ rotate: 360 }} 
-                transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity" 
-              />
-              <Code2 className="relative z-10 text-black" />
+            <div className="relative group flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-primary to-brand-secondary shadow-[0_0_20px_rgba(0,242,255,0.3)]">
+              <motion.span 
+                animate={{ 
+                  y: [0, -4, 0],
+                  rotate: [0, -5, 5, 0]
+                }}
+                transition={{ 
+                  duration: 2, 
+                  repeat: Infinity,
+                  ease: "easeInOut" 
+                }}
+                className="text-2xl"
+              >
+                🤖
+              </motion.span>
+              <div className="absolute -inset-1 rounded-2xl bg-brand-primary/20 blur-sm opacity-0 group-hover:opacity-100 transition-opacity" />
             </div>
-            <span className="font-display text-2xl font-black tracking-tight uppercase">
-              NDS<span className="text-brand-primary">.</span>
-              <span className="text-white/50 text-sm font-medium tracking-widest ml-1">Tecnologia</span>
-            </span>
+            <div className="flex flex-col">
+              <span className="font-display text-xl font-black tracking-tighter leading-none">
+                NDS<span className="text-brand-primary">.</span>
+              </span>
+              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40">Tecnologia</span>
+            </div>
           </motion.div>
           
           <div className="hidden items-center gap-10 md:flex">
