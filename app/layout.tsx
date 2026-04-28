@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import { Inter, Outfit } from 'next/font/google';
 import './globals.css';
+import WhatsAppButton from '@/components/WhatsAppButton';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -22,6 +23,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
     <html lang="pt-BR" className={`${inter.variable} ${outfit.variable}`}>
       <body suppressHydrationWarning className="bg-[#0a0a0a] text-white antialiased">
         {children}
+        <WhatsAppButton />
       </body>
     </html>
   );

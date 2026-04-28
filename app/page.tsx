@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import Image from 'next/image';
 import { useRef } from 'react';
+import Link from 'next/link';
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -86,10 +87,15 @@ export default function HomePage() {
                 <span className="absolute -bottom-1 left-0 h-px w-0 bg-brand-primary transition-all group-hover:w-full" />
               </a>
             ))}
-            <button className="relative overflow-hidden group rounded-full bg-white px-6 py-2.5 text-xs font-black uppercase tracking-widest text-black">
+            <a 
+              href="https://wa.me/5561998308655"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative overflow-hidden group rounded-full bg-white px-6 py-2.5 text-xs font-black uppercase tracking-widest text-black"
+            >
               <span className="relative z-10 text-[10px]">Orçamento</span>
               <div className="absolute inset-0 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 bg-brand-primary" />
-            </button>
+            </a>
           </div>
         </div>
       </nav>
@@ -140,13 +146,16 @@ export default function HomePage() {
             </motion.p>
             
             <motion.div variants={itemVariants} className="mt-12 flex flex-wrap gap-6">
-              <motion.button 
+              <motion.a 
+                href="https://wa.me/5561998308655"
+                target="_blank"
+                rel="noopener noreferrer"
                 whileHover={{ scale: 1.05 }}
-                className="group flex items-center gap-4 rounded-full bg-brand-primary px-8 py-5 text-xs font-black uppercase tracking-widest text-black shadow-[0_0_40px_rgba(0,242,255,0.2)]"
+                className="group flex items-center gap-4 rounded-full bg-brand-primary px-8 py-5 text-xs font-black uppercase tracking-widest text-black shadow-[0_0_40_rgba(0,242,255,0.2)]"
               >
                 Iniciar Projeto
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </motion.button>
+              </motion.a>
               
               <div className="flex items-center gap-4 group cursor-pointer">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 group-hover:bg-brand-primary transition-colors">
@@ -258,12 +267,15 @@ export default function HomePage() {
             <p className="mt-8 text-lg font-bold opacity-80 uppercase tracking-widest">
               Consultoria Grátis 24/7
             </p>
-            <motion.button 
+            <motion.a 
+              href="https://wa.me/5561998308655"
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.1 }}
-              className="mt-12 bg-black text-white px-12 py-6 rounded-full text-xs font-black uppercase tracking-[0.2em] shadow-2xl"
+              className="mt-12 inline-block bg-black text-white px-12 py-6 rounded-full text-xs font-black uppercase tracking-[0.2em] shadow-2xl"
             >
               Falar com Especialista
-            </motion.button>
+            </motion.a>
           </div>
         </div>
       </section>
@@ -273,8 +285,13 @@ export default function HomePage() {
          <div className="font-display text-2xl font-black mb-6 uppercase">
            NDS<span className="text-brand-primary">.</span>
          </div>
-         <div className="text-[10px] font-black tracking-widest text-white/20 uppercase">
-           © {new Date().getFullYear()} NDS Tecnologia. All rights reserved.
+         <div className="flex flex-col items-center gap-4">
+           <Link href="/dashboard" className="text-[10px] font-black uppercase tracking-widest text-brand-primary hover:underline">
+             Acessar Área do Cliente
+           </Link>
+           <div className="text-[10px] font-black tracking-widest text-white/20 uppercase">
+             © {new Date().getFullYear()} NDS Tecnologia. All rights reserved.
+           </div>
          </div>
       </footer>
 
